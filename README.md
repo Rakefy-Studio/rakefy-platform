@@ -4,8 +4,9 @@ Base común de los proyectos de Rakefy Studio:
 
 - [`rakefy-parent`](rakefy-parent/README.md): POM padre de los proyectos.
 - [`rakefy-architecture-rules`](rakefy-architecture-rules/README.md): reglas ArchUnit de la arquitectura hexagonal.
+- [`AGENTS.md`](AGENTS.md): normas comunes para agentes y desarrolladores; cada proyecto copia este archivo como su `AGENTS.md` y completa la sección final.
 
-Se publican en GitHub Packages (`Rakefy-Studio/rakefy-platform`).
+Los dos módulos se publican en GitHub Packages (`Rakefy-Studio/rakefy-platform`).
 
 ## Conectar con local
 
