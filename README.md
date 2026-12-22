@@ -7,9 +7,9 @@ Base común de los proyectos de Rakefy Studio:
 
 Se publican en GitHub Packages (`Rakefy-Studio/rakefy-platform`).
 
-## Ordenador nuevo
+## Conectar con local
 
-1. Crea un token *classic* con `read:packages` en GitHub → *Settings* → *Developer settings* → *Personal access tokens*.
+1. Utiliza el token obtenido desde la bóveda bitwarden.
 2. Guárdalo en `~/.m2/settings.xml`:
 
    ```xml
