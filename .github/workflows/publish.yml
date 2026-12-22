@@ -1,0 +1,37 @@
+# Publica rakefy-platform, rakefy-architecture-rules y rakefy-parent en GitHub Packages al subir un tag vX.Y.Z.
+# La versión publicada sale del tag: los POM del repositorio se quedan en -SNAPSHOT.
+name: publish
+
+on:
+  push:
+    tags: ['v*']
+
+permissions:
+  contents: read
+  packages: write
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '25'
+          cache: maven
+          server-id: github # settings.xml con GITHUB_TOKEN como credencial del repositorio "github"
+
+      - name: Fijar la versión del tag
+        run: |
+          VERSION="${GITHUB_REF_NAME#v}"
+          CURRENT="$(mvn -B -q help:evaluate -Dexpression=project.version -DforceStdout)"
+          # Raíz, padre de rakefy-architecture-rules, rakefy-parent y su propiedad rakefy-architecture-rules.version
+          sed -i "s/${CURRENT}/${VERSION}/g" pom.xml rakefy-architecture-rules/pom.xml rakefy-parent/pom.xml
+          echo "Publicando ${VERSION} (antes ${CURRENT})"
+
+      - name: Probar y publicar
+        run: mvn -B deploy
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
