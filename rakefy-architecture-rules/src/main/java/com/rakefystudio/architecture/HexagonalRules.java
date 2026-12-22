@@ -11,7 +11,7 @@ import lombok.AccessLevel;
 import lombok.NoArgsConstructor;
 
 /**
- * Dependencias entre capas y puertos de la arquitectura hexagonal por módulo (docs/AGENTS.md §6): cada módulo repite
+ * Dependencias entre capas y puertos de la arquitectura hexagonal por módulo (AGENTS.md §6): cada módulo repite
  * {@code domain}, {@code application} e {@code infrastructure}, y {@code shared} es el vocabulario común.
  *
  * <p>Se usa con {@code @ArchTest static final ArchTests hexagonal = ArchTests.in(HexagonalRules.class);}.

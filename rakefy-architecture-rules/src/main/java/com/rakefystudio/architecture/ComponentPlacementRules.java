@@ -10,7 +10,7 @@ import lombok.AccessLevel;
 import lombok.NoArgsConstructor;
 
 /**
- * Cada tipo de clase en su paquete (docs/AGENTS.md §3 y §6). Las anotaciones se referencian por nombre para que la
+ * Cada tipo de clase en su paquete (AGENTS.md §3 y §6). Las anotaciones se referencian por nombre para que la
  * librería no dependa de Spring ni de JPA.
  *
  * <p>Se usa con {@code @ArchTest static final ArchTests placement = ArchTests.in(ComponentPlacementRules.class);}.
@@ -76,5 +76,5 @@ public final class ComponentPlacementRules {
             .should().notBePublic()
             .allowEmptyShould(true)
             .because("los helpers son clases de utilidad: llevan @NoArgsConstructor(access = AccessLevel.PRIVATE) "
-                    + "(docs/AGENTS.md §2)");
+                    + "(AGENTS.md §2)");
 }

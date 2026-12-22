@@ -14,7 +14,7 @@ import lombok.AccessLevel;
 import lombok.NoArgsConstructor;
 
 /**
- * Acceso a datos: solo Spring Data JPA con JPQL (docs/AGENTS.md §4). No depende del paquete raíz.
+ * Acceso a datos: solo Spring Data JPA con JPQL (AGENTS.md §4). No depende del paquete raíz.
  *
  * <p>Se usa con {@code @ArchTest static final ArchTests persistence = ArchTests.in(JpaPersistenceRules.class);}. Para
  * vigilar también el código de pruebas, impórtalo con {@code ImportOption.DoNotIncludeJars} en lugar de

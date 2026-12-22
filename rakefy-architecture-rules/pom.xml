@@ -67,6 +67,12 @@
             <artifactId>spring-data-jpa</artifactId>
             <scope>test</scope>
         </dependency>
+        <!-- @BootstrapWith de las pruebas con contexto de Spring -->
+        <dependency>
+            <groupId>org.springframework</groupId>
+            <artifactId>spring-test</artifactId>
+            <scope>test</scope>
+        </dependency>
     </dependencies>
 
 </project>

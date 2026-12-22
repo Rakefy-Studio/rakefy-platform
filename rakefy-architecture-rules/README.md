@@ -1,7 +1,8 @@
 # rakefy-architecture-rules
 
 Reglas ArchUnit compartidas de la arquitectura hexagonal por módulo de Rakefy Studio. Son la verificación automática de
-las normas de `../AGENTS.md` (§1, §2, §3, §4 y §6) de cada proyecto.
+las normas del `AGENTS.md` de la raíz de cada proyecto (§1, §2, §3, §4 y §6), cuyo original es
+[`rakefy-platform/AGENTS.md`](../AGENTS.md).
 
 La librería referencia Spring, JPA y MapStruct solo por nombre: no añade esas dependencias a los proyectos que la usan.
 
@@ -12,7 +13,7 @@ La librería referencia Spring, JPA y MapStruct solo por nombre: no añade esas 
 | `HexagonalRules` | Capas hacia dentro, dominio y `shared` en Java puro, aplicación sin HTTP ni JPA, adaptadores de entrada y salida aislados, puertos como interfaces y con sufijo `*Port` | Sí |
 | `ComponentPlacementRules` | `@Entity`, repositorios, `@RestController`, `@RestControllerAdvice` y `@Configuration` en su paquete; sin `@Repository`; helpers en su sitio y sin constructor público | Sí |
 | `JpaPersistenceRules` | Solo Spring Data JPA con JPQL: sin JDBC, sin consultas nativas, sin `EntityManager` ni `Session` | No |
-| `DependencyNamingRules` | Dependencias inyectadas con el nombre de su tipo en camelCase (requiere `-parameters`) | No |
+| `DependencyNamingRules` | Dependencias inyectadas con el nombre de su tipo en camelCase; si un constructor o método `@Bean` recibe varias del mismo tipo, `<calificador><Tipo>` y `@Qualifier` cuando inyecta Spring (requiere `-parameters`) | No |
 | `ModuleRules` | Mapa de módulos propio de cada proyecto: dependencias permitidas, contrato entre módulos, ciclos y funcionalidades | Se pasa al construirlo |
 
 Todas las reglas permiten paquetes todavía vacíos (`allowEmptyShould(true)`), así que no hace falta
