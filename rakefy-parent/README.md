@@ -5,6 +5,7 @@ POM padre común de los proyectos de Rakefy Studio. Hereda de `spring-boot-start
 - Java 25 y comprobación del entorno con `maven-enforcer-plugin` (Java 25 o superior, Maven 3.9 o superior).
 - `-parameters` en el compilador (heredado de Spring Boot), necesario para `DependencyNamingRules`.
 - Lombok como dependencia opcional y como procesador de anotaciones.
+- Versión gestionada de MapStruct y su procesador de anotaciones, configurado para funcionar con Lombok.
 - `archunit-junit5` y `rakefy-architecture-rules` en scope `test` para todos los hijos.
 
 ## Uso
@@ -20,10 +21,22 @@ POM padre común de los proyectos de Rakefy Studio. Hereda de `spring-boot-start
 
 Después, configura las reglas en el proyecto como explica el README de `rakefy-architecture-rules`.
 
+### MapStruct
+
+El padre gestiona la versión de MapStruct y configura su procesador junto con el de Lombok. Un proyecto con mappers solo
+declara la dependencia, sin versión:
+
+```xml
+<dependency>
+    <groupId>org.mapstruct</groupId>
+    <artifactId>mapstruct</artifactId>
+</dependency>
+```
+
 ### Procesadores de anotaciones adicionales
 
-Si un proyecto añade procesadores (por ejemplo MapStruct), los agrega a la lista del padre para que Lombok siga siendo el
-primero:
+Si un proyecto añade otros procesadores, los agrega a la lista del padre para que Lombok y MapStruct sigan siendo los
+primeros:
 
 ```xml
 <plugin>
@@ -32,14 +45,9 @@ primero:
     <configuration>
         <annotationProcessorPaths combine.children="append">
             <path>
-                <groupId>org.projectlombok</groupId>
-                <artifactId>lombok-mapstruct-binding</artifactId>
-                <version>${lombok-mapstruct-binding.version}</version>
-            </path>
-            <path>
-                <groupId>org.mapstruct</groupId>
-                <artifactId>mapstruct-processor</artifactId>
-                <version>${mapstruct.version}</version>
+                <groupId>GRUPO</groupId>
+                <artifactId>PROCESADOR</artifactId>
+                <version>VERSION</version>
             </path>
         </annotationProcessorPaths>
     </configuration>
