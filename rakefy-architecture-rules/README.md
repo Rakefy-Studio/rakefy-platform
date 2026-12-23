@@ -1,8 +1,7 @@
 # rakefy-architecture-rules
 
 Reglas ArchUnit compartidas de la arquitectura hexagonal por módulo de Rakefy Studio. Son la verificación automática de
-las normas del `AGENTS.md` de la raíz de cada proyecto (§1, §2, §3, §4 y §6), cuyo original es
-[`rakefy-platform/AGENTS.md`](../AGENTS.md).
+las normas del `AGENTS.md` de la raíz de cada proyecto (§1, §2, §3, §4 y §6).
 
 La librería referencia Spring, JPA y MapStruct solo por nombre: no añade esas dependencias a los proyectos que la usan.
 
